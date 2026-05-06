@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER LAB | Detallado Automotriz de Precisión & Lujo</title>
+    <meta name="description" content="Redefiniendo el cuidado automotriz con tecnología de punta y procesos artesanales. Viva la experiencia premium en AETHER DETAILING LAB.">
+    
+    <!-- CONFIGURACIÓN DE LIBRERÍAS EXTERNAS (CDNs) -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script> <!-- Tailwind CSS v4 para Estilos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet"> <!-- Tipografía Inter -->
+    <script src="https://unpkg.com/lucide@latest"></script> <!-- Iconos Lucide -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script> <!-- Animaciones GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script> <!-- Animaciones al Scroll -->
+
+    <!-- SECCIÓN DE ESTILOS PERSONALIZADOS -->
+    <style type="text/tailwindcss">
+        @theme {
+            --color-background: #0A0A0A;
+            --color-surface: #121212;
+            --color-primary: #007AFF;
+            --color-accent: #D4AF37;
+            --color-silver: #E5E7EB;
+            --font-sans: "Inter", "system-ui", "sans-serif";
+        }
+        @layer base {
+            body { @apply bg-background text-white antialiased overflow-x-hidden; }
+        }
+        /* Componentes de Diseño Premium (Cristalismo, Botones, etc.) */
+        @layer components {
+            .glass { @apply bg-white/5 backdrop-blur-xl border border-white/10; }
+            .glass-dark { @apply bg-black/40 backdrop-blur-md border border-white/5; }
+            .btn-premium { @apply relative overflow-hidden px-8 py-3 rounded-full font-medium transition-all duration-300 active:scale-95; }
+            .btn-primary { @apply bg-primary text-white hover:bg-primary/90 shadow-[0_0_20px_rgba(0,122,255,0.3)]; }
+            .btn-outline { @apply border border-white/20 hover:bg-white hover:text-black; }
+            .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-silver to-white/50; }
+            .form-input { @apply w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 outline-none focus:border-primary/50 text-white text-sm transition-colors; }
+            .form-label { @apply block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2; }
+        }
+        /* Animación de fondo Hero */
+        @keyframes slow-pan {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(-1%, -1%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+        .animate-slow-pan { animation: slow-pan 20s ease-in-out infinite; }
+        /* Estilo de la barra de desplazamiento */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN (NAVBAR) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-8 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+            <!-- Logo de la Marca -->
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                    <i data-lucide="shield" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tighter">AETHER<span class="font-light text-primary">LAB</span></span>
+            </div>
+            <!-- Menú de Escritorio -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Inicio</a>
+                <a href="#experiencia" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Experiencia</a>
+                <a href="#servicios" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Servicios</a>
+                <a href="#membresias" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Membresías</a>
+                <button class="btn-premium btn-primary text-sm" onclick="openBooking('General')">Reservar experiencia</button>
+            </div>
+            <!-- Botón de Menú Móvil -->
+            <button class="md:hidden text-white" onclick="toggleMobileMenu()"><i data-lucide="menu"></i></button>
+        </div>
+        <!-- Desplegable Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark absolute w-full left-0 top-full p-6 flex flex-col gap-4">
+            <a href="#" class="text-lg font-medium text-gray-300">Inicio</a>
+            <a href="#experiencia" class="text-lg font-medium text-gray-300">Experiencia</a>
+            <a href="#servicios" class="text-lg font-medium text-gray-300">Servicios</a>
+            <a href="#membresias" class="text-lg font-medium text-gray-300">Membresías</a>
+            <button class="btn-premium btn-primary w-full mt-4" onclick="openBooking('General')">Reservar ahora</button>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN HERO (IMPACTO INICIAL) -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Imagen de Fondo Animada -->
+        <div class="absolute inset-0 z-0">
+            <img src="./hero.png" alt="Luxury Car" class="w-full h-full object-cover animate-slow-pan">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-background"></div>
+        </div>
+        <!-- Textos Principales del Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center hero-content">
+            <span class="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-[0.2em] uppercase mb-8">Estándar de Perfección Automotriz</span>
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-8 leading-[0.9]">Redefinimos el <br><span class="text-gradient">cuidado automotriz.</span></h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">Tecnología de precisión. Detalle impecable. Una experiencia exclusiva diseñada para quienes no aceptan menos que la excelencia.</p>
+            <!-- Botones de Acción Hero -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <button class="btn-premium btn-primary flex items-center gap-2 group" onclick="openBooking('General')">Agendar Experiencia <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+                <button class="btn-premium btn-outline" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver Servicios</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: EXPERIENCIA PREMIUM -->
+    <section id="experiencia" class="py-24 px-6 lg:px-12 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <!-- Textos Informativos -->
+            <div class="reveal-left">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-8 tracking-tight">Mucho más que un <br><span class="text-primary">lavado convencional.</span></h2>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">En AETHER LAB, fusionamos la ingeniería de vanguardia con la artesanía del detalle. Cada vehículo es sometido a un riguroso proceso de revitalización.</p>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-gray-300 font-medium">Recepción y diagnóstico digital del estado.</span></div>
+                    <div class="flex items-center gap-4"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-gray-300 font-medium">Tratamiento con agua desionizada.</span></div>
+                    <div class="flex items-center gap-4"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-gray-300 font-medium">Personal certificado en marcas de lujo.</span></div>
+                </div>
+            </div>
+            <!-- Imagen y Stats -->
+            <div class="relative reveal-right">
+                <div class="aspect-square rounded-3xl overflow-hidden border border-white/10 shadow-2xl"><img src="./ceramic.png" alt="Detailing" class="w-full h-full object-cover"></div>
+                <div class="absolute -bottom-10 -left-10 glass p-8 rounded-2xl hidden md:block">
+                    <div class="text-4xl font-bold text-primary mb-1">99.9%</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-bold">Pureza del agua</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: SERVICIOS -->
+    <section id="servicios" class="py-24 px-6 lg:px-12 bg-surface/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-6xl font-bold mb-6 tracking-tight">Servicios <span class="italic font-light">Especializados</span></h2>
+                <p class="text-gray-400">Seleccione un servicio para ver detalles y reservar.</p>
+            </div>
+            <!-- Cuadrícula de Servicios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Servicio: Signature Wash -->
+                <div class="glass p-10 rounded-[2.5rem] hover:border-primary/50 transition-colors flex flex-col h-full reveal-up cursor-pointer group" onclick="openBooking('Signature Wash')">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 text-primary group-hover:scale-110 transition-transform"><i data-lucide="droplets"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Signature Wash</h3>
+                    <p class="text-gray-400 text-sm mb-8">Tratamiento hidrofóbico completo y secado con aire ionizado.</p>
+                    <div class="mt-auto pt-8 border-t border-white/5 flex justify-between items-end">
+                        <span class="text-3xl font-bold">$85</span>
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-primary transition-colors"><i data-lucide="plus"></i></div>
+                    </div>
+                </div>
+                <!-- Servicio: Premium Detail -->
+                <div class="glass p-10 rounded-[2.5rem] hover:border-primary/50 transition-colors flex flex-col h-full reveal-up cursor-pointer group" onclick="openBooking('Premium Detail')">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 text-primary group-hover:scale-110 transition-transform"><i data-lucide="sparkles"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Premium Detail</h3>
+                    <p class="text-gray-400 text-sm mb-8">Restauración interior y exterior completa. Encerado de alta gama.</p>
+                    <div class="mt-auto pt-8 border-t border-white/5 flex justify-between items-end">
+                        <span class="text-3xl font-bold">$150</span>
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-primary transition-colors"><i data-lucide="plus"></i></div>
+                    </div>
+                </div>
+                <!-- Servicio: Ceramic Protection -->
+                <div class="glass p-10 rounded-[2.5rem] hover:border-primary/50 transition-colors flex flex-col h-full reveal-up cursor-pointer group" onclick="openBooking('Ceramic Protection')">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 text-primary group-hover:scale-110 transition-transform"><i data-lucide="shield-check"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Ceramic Protection</h3>
+                    <p class="text-gray-400 text-sm mb-8">Blindaje cerámico 9H para una protección duradera.</p>
+                    <div class="mt-auto pt-8 border-t border-white/5 flex justify-between items-end">
+                        <span class="text-3xl font-bold">$450</span>
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-primary transition-colors"><i data-lucide="plus"></i></div>
+                    </div>
+                </div>
+                <!-- Servicio: Eco Smart Clean -->
+                <div class="glass p-10 rounded-[2.5rem] hover:border-primary/50 transition-colors flex flex-col h-full reveal-up cursor-pointer group" onclick="openBooking('Eco Smart Clean')">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 text-primary group-hover:scale-110 transition-transform"><i data-lucide="wind"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Eco Smart Clean</h3>
+                    <p class="text-gray-400 text-sm mb-8">Limpieza interior avanzada con ozono y vapor seco.</p>
+                    <div class="mt-auto pt-8 border-t border-white/5 flex justify-between items-end">
+                        <span class="text-3xl font-bold">$120</span>
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-primary transition-colors"><i data-lucide="plus"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: TECNOLOGÍA -->
+    <section class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto glass p-10 lg:p-20 rounded-[3rem] overflow-hidden relative reveal-scale">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <!-- Textos Tecnología -->
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-8">Cuidado inteligente de <br> nueva generación.</h2>
+                    <div class="space-y-10">
+                        <div class="flex gap-6"><div class="p-3 rounded-xl bg-white/5 border border-white/10 text-primary"><i data-lucide="activity"></i></div><div><h4 class="font-bold text-lg">Escaneo por Sensores</h4><p class="text-gray-400 text-sm">Analizamos imperfecciones invisibles.</p></div></div>
+                        <div class="flex gap-6"><div class="p-3 rounded-xl bg-white/5 border border-white/10 text-primary"><i data-lucide="smartphone"></i></div><div><h4 class="font-bold text-lg">Monitoreo Live</h4><p class="text-gray-400 text-sm">Sigue el proceso en tiempo real.</p></div></div>
+                    </div>
+                </div>
+                <!-- Imagen Tecnología -->
+                <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10"><img src="./tech.png" alt="Tech" class="w-full h-full object-cover"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: MEMBRESÍAS -->
+    <section id="membresias" class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6">Membresías <span class="text-primary italic">AETHER Club</span></h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Plan: Silver -->
+            <div class="glass p-10 rounded-[2.5rem] reveal-up flex flex-col h-full"><h3 class="text-xl font-bold mb-4">Silver</h3><div class="text-4xl font-bold mb-8">$120<span class="text-sm font-normal text-gray-500">/mes</span></div><ul class="space-y-4 mb-10 text-sm text-gray-400 flex-grow"><li class="flex gap-2"><i data-lucide="check" class="text-primary w-4"></i> 2 Lavados Signature</li></ul><button class="btn-premium btn-outline w-full" onclick="openMembership('Silver')">Seleccionar Plan</button></div>
+            <!-- Plan: Black (Recomendado) -->
+            <div class="bg-primary p-10 rounded-[2.5rem] shadow-2xl shadow-primary/30 reveal-up flex flex-col h-full scale-105"><h3 class="text-xl font-bold mb-4">Black</h3><div class="text-4xl font-bold mb-8">$250<span class="text-sm font-normal text-white/80">/mes</span></div><ul class="space-y-4 mb-10 text-sm text-white/90 flex-grow"><li class="flex gap-2"><i data-lucide="check" class="w-4"></i> Lavados ilimitados</li></ul><button class="btn-premium bg-white text-primary w-full" onclick="openMembership('Black')">Seleccionar Plan</button></div>
+            <!-- Plan: Platinum -->
+            <div class="glass p-10 rounded-[2.5rem] reveal-up flex flex-col h-full"><h3 class="text-xl font-bold mb-4">Platinum</h3><div class="text-4xl font-bold mb-8">$500<span class="text-sm font-normal text-gray-500">/mes</span></div><ul class="space-y-4 mb-10 text-sm text-gray-400 flex-grow"><li class="flex gap-2"><i data-lucide="check" class="text-primary w-4"></i> Protección Cerámica</li></ul><button class="btn-premium btn-outline w-full" onclick="openMembership('Platinum')">Seleccionar Plan</button></div>
+        </div>
+    </section>
+
+    <!-- VENTANA EMERGENTE (MODAL): RESERVA DE EXPERIENCIA -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-12 hidden">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-xl" onclick="closeModals()"></div>
+        <div class="relative glass p-8 md:p-16 rounded-[3.5rem] max-w-6xl w-full h-[95vh] overflow-y-auto">
+            <button class="absolute top-8 right-8 text-gray-400 hover:text-white" onclick="closeModals()"><i data-lucide="x" size="32"></i></button>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Información del Servicio Seleccionado -->
+                <div>
+                    <h2 class="text-5xl font-bold mb-6" id="booking-title">Reservar Experiencia</h2>
+                    <p class="text-gray-400 text-lg mb-10" id="booking-desc">Seleccione sus preferencias para un servicio impecable.</p>
+                    <div id="service-details-box" class="space-y-4 text-sm text-gray-300 bg-white/5 p-8 rounded-3xl border border-white/5">
+                        <!-- Detalles cargados dinámicamente mediante JS -->
+                    </div>
+                </div>
+                <!-- Formulario de Reserva Completo -->
+                <div class="bg-white/5 p-8 md:p-12 rounded-[3rem] border border-white/10 shadow-2xl">
+                    <form onsubmit="handleSubmitBooking(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div><label class="form-label">Nombre</label><input type="text" required class="form-input" placeholder="Nombre completo"></div>
+                            <div><label class="form-label">Teléfono</label><input type="tel" required class="form-input" placeholder="+52 ..."></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div><label class="form-label">Vehículo</label><input type="text" required class="form-input" placeholder="Marca y Modelo"></div>
+                            <div><label class="form-label">Servicio</label><input type="text" id="input-service-name" readonly class="form-input bg-primary/20 text-primary font-bold"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div><label class="form-label">Fecha</label><input type="date" required class="form-input"></div>
+                            <div><label class="form-label">Hora</label><input type="time" required class="form-input"></div>
+                        </div>
+                        <div><label class="form-label">Notas Especiales</label><textarea class="form-input h-24" placeholder="Ej. Cuidado especial con rines, lavado de motor..."></textarea></div>
+                        <button type="submit" class="btn-premium btn-primary w-full py-5 text-lg">Confirmar Cita VIP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VENTANA EMERGENTE (MODAL): REGISTRO DE MEMBRESÍA -->
+    <div id="membership-modal" class="fixed inset-0 z-[101] flex items-center justify-center p-4 md:p-12 hidden">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-xl" onclick="closeModals()"></div>
+        <div class="relative glass p-8 md:p-16 rounded-[3.5rem] max-w-4xl w-full">
+            <button class="absolute top-8 right-8 text-gray-400 hover:text-white" onclick="closeModals()"><i data-lucide="x" size="32"></i></button>
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold mb-4">AETHER Club <span id="span-plan-name" class="text-primary italic"></span></h2>
+                <p class="text-gray-400">Complete su registro para acceder a beneficios exclusivos.</p>
+            </div>
+            <!-- Formulario de Membresía Completo -->
+            <form onsubmit="handleSubmitMembership(event)" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div><label class="form-label">Nombre Completo</label><input type="text" required class="form-input"></div>
+                    <div><label class="form-label">Email Personal</label><input type="email" required class="form-input"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div><label class="form-label">Teléfono</label><input type="tel" required class="form-input"></div>
+                    <div><label class="form-label">Dirección (Recolección)</label><input type="text" required class="form-input"></div>
+                </div>
+                <div><label class="form-label">Vehículo Principal</label><input type="text" required class="form-input" placeholder="Ej. Lamborghini Urus / Tesla Model S"></div>
+                <button type="submit" class="btn-premium btn-primary w-full py-5 text-lg">Activar Membresía</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer class="bg-black border-t border-white/5 pt-24 pb-12 px-6 lg:px-12 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col items-center gap-10">
+            <!-- Branding del Footer -->
+            <div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary rounded flex items-center justify-center"><i data-lucide="shield" class="text-white w-5 h-5"></i></div><span class="text-xl font-bold tracking-tighter uppercase">Aether Lab</span></div>
+            <p class="text-gray-500 text-sm max-w-md">Elevando los estándares del cuidado automotriz con tecnología y pasión.</p>
+            <!-- Redes Sociales -->
+            <div class="flex gap-6">
+                <div class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary transition-all cursor-pointer"><i data-lucide="instagram" size="18"></i></div>
+                <div class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary transition-all cursor-pointer"><i data-lucide="twitter" size="18"></i></div>
+            </div>
+            <!-- Copyright -->
+            <div class="text-[10px] text-gray-600 uppercase tracking-widest font-bold">© 2026 AETHER DETAILING LAB.</div>
+        </div>
+    </footer>
+
+    <!-- SECCIÓN DE LÓGICA Y FUNCIONALIDAD (JAVASCRIPT) -->
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Control del Menú Móvil
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Efecto del Navbar al hacer scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) { nav.classList.add('glass-dark', 'py-4'); nav.classList.remove('py-8'); }
+            else { nav.classList.remove('glass-dark', 'py-4'); nav.classList.add('py-8'); }
+        });
+
+        // Configuración de Animaciones de Entrada (GSAP)
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".hero-content", { y: 50, opacity: 0, duration: 1.5, ease: "power4.out" });
+        gsap.utils.toArray('.reveal-up').forEach(el => { gsap.from(el, { scrollTrigger: { trigger: el, start: "top 90%" }, y: 50, opacity: 0, duration: 1 }); });
+        gsap.from(".reveal-left", { scrollTrigger: { trigger: ".reveal-left", start: "top 80%" }, x: -100, opacity: 0, duration: 1.2 });
+        gsap.from(".reveal-right", { scrollTrigger: { trigger: ".reveal-right", start: "top 80%" }, x: 100, opacity: 0, duration: 1.2 });
+
+        // Base de datos de Servicios para el Modal
+        const serviceData = {
+            'Signature Wash': { desc: 'Limpieza profunda con tecnología hidrofóbica.', details: ['Lavado exterior artesanal', 'Limpieza de rines', 'Secado ionizado'] },
+            'Premium Detail': { desc: 'Restauración completa de superficies.', details: ['Pulido de un paso', 'Descontaminado férrico', 'Limpieza de motor'] },
+            'Ceramic Protection': { desc: 'Blindaje 9H de alta resistencia.', details: ['3-5 años de protección', 'Brillo espejo', 'Garantía certificada'] },
+            'Eco Smart Clean': { desc: 'Sanitización profunda con ozono.', details: ['Vapor seco 120°C', 'Eliminación de olores', 'Tratamiento de piel'] },
+            'General': { desc: 'Solicite un diagnóstico personalizado.', details: ['Revisión técnica', 'Presupuesto a medida'] }
+        };
+
+        // Funciones para abrir Ventanas Emergentes (Modals)
+        function openBooking(serviceName) {
+            const data = serviceData[serviceName];
+            document.getElementById('booking-title').innerText = serviceName;
+            document.getElementById('input-service-name').value = serviceName;
+            document.getElementById('booking-desc').innerText = data.desc;
+            document.getElementById('service-details-box').innerHTML = data.details.map(d => `<div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div>${d}</div>`).join('');
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Bloquear scroll de la página
+            lucide.createIcons();
+        }
+
+        function openMembership(planName) {
+            document.getElementById('span-plan-name').innerText = planName;
+            document.getElementById('membership-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Función para cerrar todas las Ventanas Emergentes
+        function closeModals() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('membership-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Habilitar scroll de la página
+        }
+
+        // Manejo del envío de los formularios
+        function handleSubmitBooking(e) {
+            e.preventDefault();
+            alert("✅ RESERVA SOLICITADA. Su cita ha sido agendada. Un concierge le llamará en menos de 15 minutos.");
+            closeModals();
+        }
+
+        function handleSubmitMembership(e) {
+            e.preventDefault();
+            alert("👑 REGISTRO EXITOSO. Bienvenido a la élite. Su pack de bienvenida está en camino.");
+            closeModals();
+        }
+    </script>
+</body>
+</html>
